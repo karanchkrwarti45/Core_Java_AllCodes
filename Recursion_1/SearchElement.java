@@ -1,0 +1,25 @@
+import java.util.Scanner;
+
+public class SearchElement {
+  //  static int j=0;
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter size of array : ");
+        int n = sc.nextInt();
+        System.out.print("Enter eleemnt of array: ");
+        int[] arr = new int[n];
+        for(int i=0;i<n;i++){
+            arr[i] = sc.nextInt();
+        }
+        System.out.print("Enter element to be searched: ");
+        int ele = sc.nextInt();
+        System.out.println(exist(arr,ele,0));
+    }
+    public static boolean exist(int[] arr,int t,int idx){
+        if(idx == arr.length) return false;
+        if(arr[idx] == t){
+            return true;
+        }
+        else return exist(arr,t,idx+1);
+    }
+}
